@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegacySMP — лучший SMP сервер 1.21.11</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(135deg, #1a1d24 0%, #22252e 40%, #1a1a1f 100%);
+            min-height: 100vh;
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            color: #eeeeee;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.07) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            font-weight: 800;
+            font-size: 76px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            -webkit-text-stroke: 3px #FFD700;
+            paint-order: stroke fill;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.4));
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: #aaaaaa;
+            margin-bottom: 40px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        .ip-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .ip-box {
+            font-weight: 600;
+            border: 3px solid #FFD700;
+            border-radius: 14px;
+            padding: 18px 40px;
+            font-size: 28px;
+            color: #FFD700;
+            background: linear-gradient(180deg, #242424 0%, #1a1a1a 100%);
+            user-select: none;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15), 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .ip-box:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-btn {
+            width: 62px;
+            height: 62px;
+            border: 3px solid #FFD700;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #FFE04A 0%, #FFD700 100%);
+            color: #121212;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            padding: 0;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .copy-btn:hover {
+            background: #fff;
+            border-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .copy-btn:active { transform: scale(0.95); }
+
+        .copy-btn svg { width: 26px; height: 26px; display: block; }
+
+        .social-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 3px solid #FFD700;
+            border-radius: 14px;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #FFD700;
+            background: linear-gradient(180deg, #242424 0%, #1a1a1a 100%);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1), 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .social-btn:hover {
+            background: #FFD700;
+            color: #121212;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .social-btn:active { transform: scale(0.97); }
+
+        .social-btn svg { width: 22px; height: 22px; display: block; }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FFD700;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.8;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(8px); }
+        }
+
+        .scroll-hint svg { width: 22px; height: 22px; }
+
+        .features {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 20px 140px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .features h2 span { color: #FFD700; }
+
+        .features .lead {
+            color: #aaaaaa;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 3px solid #FFD700;
+            border-radius: 16px;
+            padding: 32px 24px;
+            background: linear-gradient(180deg, #242424 0%, #1a1a1a 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #aaaaaa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .discord-link {
+            color: #FFD700;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .discord-link:hover {
+            color: #fff;
+        }
+
+        .news {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px 160px;
+            text-align: center;
+        }
+
+        .news h2 {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .news h2 span { color: #FFD700; }
+
+        .news .lead {
+            color: #aaaaaa;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        .card .date {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            padding: 4px 12px;
+        }
+
+        .copied {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #FFD700;
+            color: #121212;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .copied.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .title { font-size: 44px; letter-spacing: 2px; -webkit-text-stroke: 2px #FFD700; margin-bottom: 12px; }
+            .subtitle { font-size: 16px; margin-bottom: 28px; }
+            .ip-box { font-size: 20px; padding: 14px 24px; }
+            .copy-btn { width: 50px; height: 50px; }
+            .copy-btn svg { width: 22px; height: 22px; }
+            .social-btn { font-size: 15px; padding: 12px 20px; }
+            .social-btn svg { width: 18px; height: 18px; }
+            .features { padding: 80px 20px 100px; }
+            .features h2 { font-size: 30px; }
+            .features .lead { font-size: 16px; }
+            .news { padding: 40px 20px 100px; }
+            .news h2 { font-size: 30px; }
+            .news .lead { font-size: 16px; }
+            .card { padding: 24px 18px; }
+            .card .icon { font-size: 32px; }
+            .card h3 { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1 class="title">LegacySMP</h1>
+        <p class="subtitle">Смп сервер на версии 1.21.11</p>
+
+        <div class="ip-row">
+            <div class="ip-box">legacysmp.minerent.io</div>
+            <button class="copy-btn" id="copyBtn" title="Скопировать IP" aria-label="Скопировать IP">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="social-row">
+            <a class="social-btn" href="https://www.tiktok.com/@sunrisevanillacreate" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                Тикток
+            </a>
+            <a class="social-btn" href="https://discord.gg/hJSQBXeWt" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .18 18.06a19.9 19.9 0 0 0 6.07 3.03 14.65 14.65 0 0 0 1.28-2.08 12.8 12.8 0 0 1-2.02-.97c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.02 0c.17.13.33.26.5.38a12.8 12.8 0 0 1-2.02.97 14.65 14.65 0 0 0 1.28 2.08 19.85 19.85 0 0 0 6.07-3.03 20.21 20.21 0 0 0-3.46-13.69zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42z"/>
+                </svg>
+                Дискорд
+            </a>
+        </div>
+
+        <div class="scroll-hint">
+            листай вниз
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Почему <span>LegacySMP</span>?</h2>
+        <p class="lead">Не просто сервер, а место, где хочется остаться.</p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">⚔️</div>
+                <h3>Гриф и PvP разрешены</h3>
+                <p>Хочешь взорвать чужой дом или вызвать кого-то на бой? Дерзай. Здесь выживает сильнейший — гриф и PvP не запрещены.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Версия 1.21.11</h3>
+                <p>Свежая версия с новыми мобами, блоками и механиками. Всё работает стабильно, без лагов.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🤝</div>
+                <h3>Своё комьюнити</h3>
+                <p><a class="discord-link" href="https://discord.gg/hJSQBXeWt" target="_blank" rel="noopener noreferrer">Discord</a> с ивентами, голосовыми каналами и мемами. Найди друзей, с которыми не скучно.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="news">
+        <h2>Новости <span>сервера</span></h2>
+        <p class="lead">Что нового на LegacySMP.</p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🎉</div>
+                <h3>Сервер открылся!</h3>
+                <p>LegacySMP официально запущен. Заходи на сервер, зови друзей и начинай свою историю выживания.</p>
+                <span class="date">5.12.2026</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="copied" id="copiedMsg">Скопировано!</div>
+
+    <script>
+        const copyBtn = document.getElementById('copyBtn');
+        const copiedMsg = document.getElementById('copiedMsg');
+        const ip = 'legacysmp.minerent.io';
+
+        function showCopied() {
+            copiedMsg.classList.add('show');
+            setTimeout(() => copiedMsg.classList.remove('show'), 2000);
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
+            textarea.setAttribute('readonly', '');
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, text.length);
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(textarea);
+            return ok;
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ip)
+                    .then(showCopied)
+                    .catch(() => { if (fallbackCopy(ip)) showCopied(); });
+            } else {
+                if (fallbackCopy(ip)) showCopied();
+            }
+        });
+    </script>
+</body>
+</html>
